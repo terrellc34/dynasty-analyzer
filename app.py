@@ -48,6 +48,22 @@ CSS = """
 .tag{display:inline-block;background:#222838;color:#c7ccdb;border-radius:6px;padding:1px 8px;font-size:11px;margin:2px 6px 0 0;}
 .small{color:var(--muted);font-size:12px;}
 
+/* --- Welcome / instructions (landing) --- */
+.welcome{background:#141824;border:1px solid #232838;border-radius:16px;padding:18px 22px;margin-top:4px;}
+.welcome .wtitle{font-size:15px;font-weight:800;color:#37C871;text-transform:uppercase;
+  letter-spacing:.05em;margin:14px 0 8px;}
+.welcome .wtitle:first-child{margin-top:0;}
+.welcome .wlead{color:#C7CCDB;font-size:14px;line-height:1.5;margin:0;}
+.feat{display:flex;gap:10px;align-items:flex-start;background:#171A23;border:1px solid #232838;
+  border-radius:12px;padding:11px 13px;flex:1;min-width:240px;}
+.feat .fi{font-size:22px;line-height:1;}
+.feat b{color:#E6E8EF;font-size:14px;}
+.wsteps{margin:4px 0 0;padding-left:20px;color:#C7CCDB;font-size:14px;line-height:1.7;}
+@media (max-width:640px){
+  .welcome{padding:14px 15px;}
+  .feat{min-width:calc(100% - 0px);}
+}
+
 /* --- Mobile / tablet responsiveness --- */
 [data-testid="stDataFrame"]{overflow-x:auto;}
 @media (max-width:640px){
@@ -176,7 +192,40 @@ with st.sidebar:
     go = st.button("Load", type="primary")
 
 if not handle:
-    st.info("Enter your Sleeper **username** (or a **league_id**) in the sidebar and hit Load.")
+    st.markdown(
+        '<div class="welcome">'
+        '<div class="wtitle">What is this?</div>'
+        '<p class="wlead">Point it at your <b>Sleeper</b> dynasty league and it reads every roster, '
+        'then tells you where your team stands and how to get better through the right trades. '
+        'It uses public Sleeper data + FantasyCalc dynasty values — nothing to install.</p>'
+        '<div class="wtitle">What you get</div>'
+        '<div class="dz-cards">'
+        '<div class="feat"><div class="fi">🧭</div><div><b>Your team\'s window</b>'
+        '<div class="small">Auto-bucketed <b>Rebuild / Win Soon / Win Now</b> from roster value, '
+        'youth, and future draft picks.</div></div></div>'
+        '<div class="feat"><div class="fi">💪</div><div><b>Strengths &amp; weaknesses</b>'
+        '<div class="small">Every position graded A–F vs your league, weighted by real playing time.</div></div></div>'
+        '<div class="feat"><div class="fi">🔮</div><div><b>Realistic player value</b>'
+        '<div class="small">Blends this year\'s projection, the last two seasons, depth-chart role, '
+        'and a <b>3-year aging outlook</b> — not just a name.</div></div></div>'
+        '<div class="feat"><div class="fi">🔁</div><div><b>Smart trade ideas</b>'
+        '<div class="small">Value-fair offers (max 5 pieces a side) that must actually <b>upgrade your '
+        'starting lineup</b> for your strategy.</div></div></div>'
+        '<div class="feat"><div class="fi">🔒</div><div><b>Private owner mode</b>'
+        '<div class="small">Locks the view to your team so a shared screen doesn\'t hand leaguemates '
+        'your playbook.</div></div></div>'
+        '</div>'
+        '<div class="wtitle">Get started</div>'
+        '<ol class="wsteps">'
+        '<li><b>Open the sidebar</b> — on a phone, tap the <b>»</b> arrow at the top-left.</li>'
+        '<li>Type your <b>Sleeper username</b> (or paste a <b>league_id</b>).</li>'
+        '<li>Pick your league &amp; strategy, then hit <b>Load</b>.</li>'
+        '</ol>'
+        '<p class="small" style="margin-top:10px">Tip: on iPhone/Android use your browser\'s '
+        '<b>“Add to Home Screen”</b> for a full-screen app icon. A passion project — not fantasy advice. 😄</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     st.stop()
 
 # Resolve league (accept a raw league_id too)
