@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# App runtime cache (Sleeper/FantasyCalc pulls are re-fetched on deploy)
+.cache/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
